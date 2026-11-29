@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lançamento de Projéteis — ADO 1</title>
+  <meta name="description" content="Simulador interativo de lançamento de projéteis sem resistência do ar (ADO 1, Física: Práticas Extensivas).">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>Lançamento de projéteis</h1>
+    <p class="subtitulo">Movimento ideal, sem resistência do ar. Tudo sai das fórmulas fechadas:
+      MRU na horizontal e MRUV na vertical.</p>
+  </header>
+
+  <main class="layout">
+    <aside class="lateral">
+      <section class="superficie" aria-labelledby="titulo-parametros">
+        <h2 id="titulo-parametros">Parâmetros do lançamento</h2>
+
+        <div class="bloco">
+          <label class="controle" for="planeta">
+            <span class="rotulo">Planeta (valor de g)</span>
+          </label>
+          <select id="planeta">
+            <option value="Lua">Lua · 1,6 m/s²</option>
+            <option value="Marte">Marte · 3,7 m/s²</option>
+            <option value="Terra" selected>Terra · 9,8 m/s²</option>
+            <option value="Júpiter">Júpiter · 24,8 m/s²</option>
+          </select>
+        </div>
+
+        <div class="bloco controles">
+          <label class="controle" for="v0">
+            <span class="rotulo">Velocidade inicial v<sub>0</sub></span>
+            <output id="v0-valor" for="v0">40,0 m/s</output>
+            <input id="v0" type="range" min="5" max="150" step="0.5" value="40">
+          </label>
+          <label class="controle" for="theta">
+            <span class="rotulo">Ângulo θ</span>
+            <output id="theta-valor" for="theta">45,0°</output>
+            <input id="theta" type="range" min="1" max="89" step="0.5" value="45">
+          </label>
+          <label class="controle" for="y0">
+            <span class="rotulo">Altura inicial y<sub>0</sub></span>
+            <output id="y0-valor" for="y0">0,0 m</output>
+            <input id="y0" type="range" min="0" max="50" step="0.5" value="0">
+          </label>
+          <label class="controle" for="g">
+            <span class="rotulo">Gravidade g</span>
+            <output id="g-valor" for="g">9,8 m/s²</output>
+            <input id="g" type="range" min="1.6" max="24.8" step="0.1" value="9.8">
+          </label>
+        </div>
+
+        <div class="botoes">
+          <button id="btn-lancar" type="button">Lançar</button>
+          <button id="btn-limpar" type="button" class="secundario">Limpar</button>
+        </div>
+        <p class="nota">Lançar anima o projétil. Os lançamentos anteriores ficam em cinza no gráfico
+          até você clicar em Limpar.</p>
+      </section>
+    </aside>
+
+    <div class="conteudo">
+      <p id="erro" class="erro" role="alert" hidden></p>
+
+      <section class="superficie" aria-labelledby="titulo-trajetoria">
+        <div class="cabecalho">
+          <h2 id="titulo-trajetoria">Trajetória do projétil</h2>
+          <p class="nota">Escala 1:1 — 1 m em x vale 1 m em y</p>
+        </div>
+        <canvas id="grafico" class="grafico-grande" role="img"
+                aria-label="Gráfico da trajetória do projétil, altura em função da distância horizontal"></canvas>
+      </section>
+
+      <section class="superficie" aria-labelledby="titulo-resultados">
+        <h2 id="titulo-resultados">Resultados</h2>
+        <dl class="metricas">
+          <div class="metrica"><dt>Alcance R</dt><dd><span id="r-alcance" class="num">—</span><span class="un">m</span></dd></div>
+          <div class="metrica"><dt>Altura máxima y<sub>max</sub></dt><dd><span id="r-altura" class="num">—</span><span class="un">m</span></dd></div>
+          <div class="metrica"><dt>Tempo de voo t<sub>voo</sub></dt><dd><span id="r-tempo" class="num">—</span><span class="un">s</span></dd></div>
+        </dl>
+      </section>
+
+      <section class="superficie" aria-labelledby="titulo-equacoes">
+        <h2 id="titulo-equacoes">Equações com os valores atuais</h2>
+        <div class="equacoes">
+          <div class="equacao">
+            <h3>Posição horizontal — x(t)</h3>
+            <ol id="eq-x"></ol>
+          </div>
+          <div class="equacao">
+            <h3>Posição vertical — y(t)</h3>
+            <ol id="eq-y"></ol>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <p>ADO 1 · Física: Práticas Extensivas</p>
+    <p>Cauã Carvalho de Oliveira, Pedro Henrique Patricio, João Pedro Moz e Rafael Pascual</p>
+  </footer>
+
+  <script src="js/grafico.js"></script>
+  <script src="js/fisica.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
