@@ -43,3 +43,11 @@ O comando abre automaticamente uma aba no navegador (geralmente em `http://local
   recalcula automaticamente a trajetória, pois o Streamlit reexecuta o script inteiro a
   cada interação; o botão "Lançar" dispara o loop de animação em
   `formatar_equacoes`/`desenhar_grafico`.
+
+## Versão web
+
+A pasta `web/` tem o mesmo simulador em JavaScript puro, sem dependências: as funções de
+`web/js/fisica.js` são as mesmas do `fisica.py`. Basta abrir `web/index.html` no navegador.
+
+Site: https://caua2006.github.io/lancamento-projeteis-ado-1/ (publicado da pasta `web/` pelo
+workflow em `.github/workflows/pages.yml`; em Settings > Pages, a fonte é **GitHub Actions**).
